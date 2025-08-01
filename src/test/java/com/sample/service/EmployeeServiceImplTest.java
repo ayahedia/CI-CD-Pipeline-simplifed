@@ -1,24 +1,28 @@
 package com.sample.service;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+//import org.junit.Before;
+//import org.junit.Test;
+//import org.junit.runner.RunWith;
+//import org.mockito.Mock;
+//import org.mockito.runners.MockitoJUnitRunner;
 
+import org.junit.jupiter.api.*;
 import com.sample.dao.EmployeeDao;
 import com.sample.model.Employee;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+//import org.mockito.junit.jupiter.MockitoExtension;
 
-@RunWith(MockitoJUnitRunner.class)
+//@ExtendWith(MockitoExtension.class)
 public class EmployeeServiceImplTest {
 
 	@Mock
 	EmployeeDao employeeDao;
 	private EmployeeServiceImpl employeeService;
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		employeeService = new EmployeeServiceImpl();
 	}
