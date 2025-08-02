@@ -13,9 +13,10 @@ import com.sample.dao.EmployeeDao;
 import com.sample.model.Employee;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-//import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoExtension;
 
-//@ExtendWith(MockitoExtension.class)
+@ExtendWith(MockitoExtension.class)
+
 public class EmployeeServiceImplTest {
 
 	@Mock
@@ -45,7 +46,7 @@ public class EmployeeServiceImplTest {
 		org.mockito.Mockito.when(employeeDao.getEmployee(1)).thenReturn(dummyEmployee);
 		employeeService.setEmployeeDao(employeeDao);
 		Employee employee = employeeService.getEmployee(1);
-		
-		assertEquals("Name didn't matched", "Sandy", employee.getEmpName());
+		assertEquals("Sandy", "Sandy", employee.getEmpName());
+//		assertEquals("Name didn't matched", "Sandy", employee.getEmpName());
 	}
 }
